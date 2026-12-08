@@ -13,6 +13,7 @@ Guarantees across ALL chapters and standalone Markdown files:
 """
 
 import argparse
+import glob
 import html
 import os
 import re
@@ -28,7 +29,18 @@ gi.require_version('WebKit2', '4.1')
 gi.require_version('Gtk', '3.0')
 from gi.repository import WebKit2, Gtk, GLib
 
-CROSSNOTE_DIR = '/home/dev/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.40/crossnote'
+
+def resolve_crossnote_dir():
+    matches = sorted(
+        glob.glob('/home/dev/.vscode/extensions/shd101wyy.markdown-preview-enhanced-*/crossnote'),
+        reverse=True,
+    )
+    if not matches:
+        raise RuntimeError('markdown-preview-enhanced crossnote directory not found')
+    return matches[0]
+
+
+CROSSNOTE_DIR = resolve_crossnote_dir()
 VOID_TAGS = {'hr', 'br', 'img', 'meta', 'link'}
 
 

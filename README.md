@@ -21,21 +21,21 @@
 ---
 
 ### Unit 1: Foundations — Rust through an Embedded Lens
-* **Chapter 1: [From Java/Python to Rust: Syntax & Execution Model](unit_01_foundations/ch01_syntax_and_execution_model.md)**
+* **Chapter 1: [From Java/Python to Rust: Syntax & Execution Model](rust/01_syntax_and_execution_model.md)**
   * 1.1 The Compilation Model: Bytecode & Interpreters vs. Ahead-of-Time (AOT) Machine Code
-  * 1.2 Cargo, Toolchains, Cross-Compilation Targets (`thumbv7em`, `riscv32`)
+  * 1.2 Cargo, Toolchains, and Cross-Compilation Targets
   * 1.3 Variables, Immutability by Default, and Shadowing
-  * 1.4 Primitive Types: Fixed-width Integers (`u8`-`u64`, `i8`-`i64`), Floats, Booleans, and Chars
+  * 1.4 Primitive Types: Fixed-Width Integers, Floats, Booleans, and Chars
   * 1.5 Functions, Expressions vs. Statements, and Return Values
-  * 1.6 Control Flow: `if/else` as Expressions, `loop`, `while`, and `for` Iterators
-* **Chapter 2: The Core Mental Model: Ownership & Borrowing**
+  * 1.6 Control Flow: `if/else` Expressions, `loop`, `while`, and `for` Iterators
+* **Chapter 2: [The Core Mental Model: Ownership & Borrowing](rust/02_ownership_and_borrowing.md)**
   * 2.1 The Problem with Garbage Collection in Real-Time & Microcontrollers
-  * 2.2 Ownership Rules & Move Semantics (Why variables move instead of copying by reference)
+  * 2.2 Ownership Rules & Move Semantics
   * 2.3 References and Borrowing: Immutable (`&T`) vs. Mutable (`&mut T`)
-  * 2.4 Aliasing XOR Mutability: How Rust Guarantees Single Hardware Access at Compile Time
-  * 2.5 Lifetimes Demystified: Static Data vs. Stack Data in Embedded Contexts
-  * 2.6 The `Copy` vs. `Clone` Traits
-* **Chapter 3: [Low-Level Types, Bit Manipulation & Hardware Registers](unit_01_foundations/ch03_low_level_types_and_registers.md)**
+  * 2.4 Aliasing XOR Mutability: Guaranteeing Single Hardware Access
+  * 2.5 Lifetimes Demystified: Static Data vs. Stack Data
+  * 2.6 The `Copy` vs. `Clone` Traits: Implicit Bitwise Duplication vs. Explicit Replication
+* **Chapter 3: [Low-Level Types, Bit Manipulation & Hardware Registers](rust/03_low_level_types_and_registers.md)**
   * 3.1 Hexadecimal, Binary Literals, and Byte Slices (`&[u8]`)
   * 3.2 Bitwise Operations: AND (`&`), OR (`|`), XOR (`^`), NOT (`!`), Shifts (`<<`, `>>`)
   * 3.3 Register Bitmasking: Setting, Clearing, and Toggling Individual Bits
@@ -75,7 +75,7 @@
   * 8.4 Zero-Sized Types (ZST) and Compiler Erasure
 * **Chapter 9: Working without an Operating System (`#![no_std]`)**
   * 9.1 The Anatomy of `#![no_std]` and `core` vs. `std`
-  * 9.2 The Panic Handler: `panic-halt`, `panic-rtt-target`, and `panic-probe-sys`
+  * 9.2 The Panic Handler: `panic-halt`, `panic-rtt-target`, and `panic-probe`
   * 9.3 Memory Sections: Flash (.text/.rodata), RAM (.data/.bss), Stack, and Vector Table
   * 9.4 Static Variables and Safe Global State (`Atomic` types vs. critical sections)
 * **Chapter 10: Unsafe Rust & Direct Memory Access (MMIO)**
